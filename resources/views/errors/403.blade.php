@@ -1,0 +1,1 @@
+@include('errors.layout-sederhana', ['judul' => 'Tidak punya izin', 'pesan' => ($exception->getMessage() && ! str_contains($exception->getMessage(), 'route')) ? $exception->getMessage() : 'Coba kembali dan ulangi lagi.'])

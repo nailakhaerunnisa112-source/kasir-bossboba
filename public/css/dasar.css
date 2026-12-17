@@ -1,0 +1,62 @@
+/* Warna, huruf, dan komponen dasar. Dipakai semua halaman. */
+@font-face{font-family:Fredoka;src:url(../fonts/fredoka.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";src:url(../fonts/plus-jakarta-sans.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Inter;src:url(../fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --krem:#FFF4ED; --putih:#FFFFFF; --peach:#F8E4D8; --cokelat:#35170E; --cokelat-2:#59301F;
+  --oranye:#C34B12; --oranye-muda:#F5B58E; --garis:#EADBD1; --teks-2:#735F56; --hijau:#27864B; --merah:#D64545;
+  --judul:Fredoka,"Plus Jakarta Sans",sans-serif; --isi:"Plus Jakarta Sans",system-ui,sans-serif; --angka:Inter,"Plus Jakarta Sans",sans-serif;
+  --r:18px; --bayang:0 1px 2px rgba(53,23,14,.05),0 8px 24px -12px rgba(53,23,14,.16);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--krem);color:var(--cokelat);font:500 15px/1.55 var(--isi);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--judul);font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0}a{color:var(--oranye)}img,svg{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--oranye-muda);outline-offset:2px}
+.angka{font-family:var(--angka);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.redup{color:var(--teks-2)}.kanan{text-align:right}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ikon{flex:none}
+
+.tombol{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 20px;border:0;border-radius:99px;background:var(--oranye);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap;transition:transform .15s,background .15s,box-shadow .15s}
+.tombol:hover{background:#A83E0C;box-shadow:0 8px 18px -8px rgba(195,75,18,.7);transform:translateY(-1px)}
+.tombol:active{transform:scale(.97)}
+.tombol[disabled]{opacity:.45;pointer-events:none}
+.tombol.lembut{background:var(--peach);color:var(--cokelat)}.tombol.lembut:hover{background:#F2D3C1;box-shadow:none}
+.tombol.garis{background:var(--putih);color:var(--cokelat);box-shadow:inset 0 0 0 1.5px var(--garis)}.tombol.garis:hover{box-shadow:inset 0 0 0 1.5px var(--oranye-muda)}
+.tombol.bahaya{background:#FBE7E7;color:#A92B2B}.tombol.bahaya:hover{background:#F6D3D3;box-shadow:none}
+.tombol.gelap{background:var(--cokelat)}.tombol.gelap:hover{background:var(--cokelat-2)}
+.tombol.kecil{min-height:38px;padding:6px 14px;font-size:14px}.tombol.penuh{width:100%}
+.tombol.besar{min-height:54px;font-size:17px}
+.tombol.muat{color:transparent!important;pointer-events:none;position:relative}
+.tombol.muat::after{content:"";position:absolute;width:20px;height:20px;border:3px solid #fff;border-right-color:transparent;border-radius:50%;animation:putar .7s linear infinite}
+.tombol.lembut.muat::after,.tombol.garis.muat::after{border-color:var(--oranye);border-right-color:transparent}
+.bulat{display:inline-grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:var(--cokelat-2);transition:background .15s}
+.bulat:hover{background:var(--peach)}.bulat.bahaya:hover{background:#FBE7E7;color:var(--merah)}
+
+label.isian,.isian{display:grid;min-width:0;grid-template-columns:minmax(0,1fr);gap:6px;font-weight:600;font-size:14px;align-content:start}
+.isian small{font-weight:500;color:var(--teks-2)}
+input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=file]),select,textarea{width:100%;min-height:46px;padding:10px 14px;border:1.5px solid var(--garis);border-radius:14px;background:var(--putih);font-weight:500;font-size:16px;transition:border-color .15s,box-shadow .15s}
+textarea{min-height:76px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--oranye);box-shadow:0 0 0 4px rgba(245,181,142,.4)}
+input::placeholder,textarea::placeholder{color:#9A877D}
+input[type=file]{font-size:14px;max-width:100%}
+input[type=color]{width:100%;height:46px;padding:5px;border:1.5px solid var(--garis);border-radius:14px;background:var(--putih)}
+.saklar{display:flex;align-items:center;gap:12px;font-weight:600;font-size:14px;cursor:pointer;min-height:40px}
+.saklar input{appearance:none;flex:none;width:44px;height:26px;margin:0;border-radius:99px;background:#D9C7BC;position:relative;transition:background .2s;cursor:pointer}
+.saklar input::after{content:"";position:absolute;inset:3px auto auto 3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:translate .2s}
+.saklar input:checked{background:var(--hijau)}.saklar input:checked::after{translate:18px 0}
+
+.kabar{position:fixed;z-index:99;display:grid;gap:10px;width:min(360px,calc(100vw - 32px));pointer-events:none}
+.kabar>div{display:flex;gap:10px;align-items:flex-start;padding:13px 16px;border-radius:16px;background:var(--cokelat);color:#fff;font-weight:600;font-size:14px;box-shadow:0 16px 40px -14px rgba(53,23,14,.6);animation:masuk-atas .25s both;pointer-events:auto}
+.kabar>div.error{background:#A92B2B}.kabar>div.ok .ikon{color:#8FE0AC}
+.kabar{margin:0;border:0;padding:0;background:none;inset:auto auto 22px 50%;translate:-50% 0;overflow:visible}@media (max-width:760px){.kabar{inset:14px auto auto 50%}}
+
+@keyframes putar{to{rotate:360deg}}
+@keyframes masuk-atas{from{opacity:0;translate:0 10px}}
+@keyframes muncul{from{opacity:0;translate:0 14px}}
+@keyframes melayang{50%{translate:0 -12px}}
+.muncul{animation:muncul .5s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--i,0)*60ms)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

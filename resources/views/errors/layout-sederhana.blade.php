@@ -1,0 +1,3 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>{{ $judul }}</title><link rel="stylesheet" href="{{ aset('css/dasar.css') }}">
+<style>body{display:grid;place-items:center;min-height:100dvh;padding:24px;text-align:center}main{display:grid;justify-items:center;gap:14px;max-width:460px}svg.art{width:92px}</style></head>
+<body><x-sprite/><main><svg class="art" viewBox="0 0 100 130" style="color:#F5B58E"><use href="#art-boba"/></svg><h1>{{ $judul }}</h1><p class="redup">{{ $pesan }}</p><a class="tombol" href="{{ url('/login') }}">Kembali</a></main></body></html>
